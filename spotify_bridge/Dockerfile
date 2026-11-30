@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.0.11
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -10,8 +10,8 @@ ARG LIBRESPOT_VERSION="0.8.0"
 # hadolint ignore=DL3003
 RUN \
     apk add --no-cache \
-        libssl3=3.5.9-r0 \
-        libcrypto3=3.5.9-r0 \
+        libssl3=3.5.9-r1 \
+        libcrypto3=3.5.9-r1 \
     \
     && apk add --no-cache --virtual .build-dependencies \
         build-base=0.5-r4 \
@@ -20,7 +20,7 @@ RUN \
         protobuf-dev=31.1-r1 \
         cmake=4.2.3-r0 \
         clang20-libclang=20.1.8-r3 \
-        openssl-dev=3.5.9-r0 \
+        openssl-dev=3.5.9-r1 \
     \
     && cargo install --force --locked bindgen-cli \
     && export PATH="$HOME/.cargo/bin:$PATH" \
